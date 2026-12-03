@@ -8,6 +8,8 @@ from uuid import UUID
 from fastapi.responses import StreamingResponse
 import pandas as pd
 from io import BytesIO
+from app.auth import get_current_user, require_role
+
 
 from app.services.historique_service import HistoriqueService
 from app.database import get_db
@@ -73,7 +75,7 @@ def get_convention(
 
 
 # ═══════════════════════════════════════════════════════════
-# POST — Créer une convention numérotée (✅ CORRIGÉ)
+# POST — Créer une convention numérotée (CORRIGÉ)
 # ═══════════════════════════════════════════════════════════
 @router.post("", response_model=ConventionResponse)
 @router.post("/", response_model=ConventionResponse, include_in_schema=False)
@@ -81,7 +83,7 @@ def create_convention(
     data: ConventionCreate,
     request: Request,
     db: Session = Depends(get_db),
-    current_user: User = Depends(get_current_user)
+    current_user: User = Depends(require_role("CHARGE"))
 ):
     # ═══════════════════════════════════════════════════════
     # 1️⃣ ANNÉE = celle de date_signature
@@ -98,7 +100,7 @@ def create_convention(
             raise HTTPException(status_code=400, detail=f"Format de date invalide: {date_sig}")
 
     annee = date_sig.year
-    print(f"📅 Année de signature : {annee}")
+    print(f" Année de signature : {annee}")
 
     # ═══════════════════════════════════════════════════════
     # 2️⃣ GÉNÉRATION DU NUMÉRO NN/YY
