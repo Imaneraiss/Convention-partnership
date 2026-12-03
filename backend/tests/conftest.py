@@ -66,7 +66,7 @@ def sg_user(db):
 def auth_token_charge(client, charge_user):
     response = client.post(
         "/api/auth/login", 
-        json={"email": "charge@um5.ac.ma", "mot_de_passe": "password123"} # <-- CORRIGÉ
+        json={"email": "charge@um5.ac.ma", "mot_de_passe": "password123"} 
     )
     assert response.status_code == 200, f"Erreur login: {response.json()}"
     return response.json()["access_token"]
@@ -75,7 +75,7 @@ def auth_token_charge(client, charge_user):
 def auth_token_sg(client, sg_user):
     response = client.post(
         "/api/auth/login", 
-        json={"email": "sg@um5.ac.ma", "mot_de_passe": "password123"} # <-- CORRIGÉ
+        json={"email": "sg@um5.ac.ma", "mot_de_passe": "password123"}
     )
     assert response.status_code == 200, f"Erreur login: {response.json()}"
     return response.json()["access_token"]

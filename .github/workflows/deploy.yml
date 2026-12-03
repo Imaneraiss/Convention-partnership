@@ -1,0 +1,31 @@
+name: CD - Déploiement
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  # On peut aussi le déclencher manuellement depuis GitHub
+  workflow_dispatch: 
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # On vérifie qu'on est bien sur la branche main
+    if: github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+        
+      - name: Déploiement sur le serveur UM5
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          # Ces variables seront à remplir dans les "Secrets" de GitHub
+          host: ${{ secrets.UM5_SERVER_HOST }}
+          username: ${{ secrets.UM5_SERVER_USER }}
+          key: ${{ secrets.UM5_SSH_PRIVATE_KEY }}
+          script: |
+            cd /opt/convention-partnership # Le dossier où sera le projet sur le serveur
+            git pull origin main
+            docker compose -f docker-compose.prod.yml build
+            docker compose -f docker-compose.prod.yml up -d
+            docker image prune -f # Nettoie les vieilles images pour ne pas saturer le serveur

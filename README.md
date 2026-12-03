@@ -6,6 +6,7 @@
 ![Status](https://img.shields.io/badge/status-production-brightgreen)
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![License](https://img.shields.io/badge/license-Internal-red)
+[![CI - Tests Automatisés](https://github.com/Imaneraiss/Convention-partnership/actions/workflows/ci.yml/badge.svg)](https://github.com/Imaneraiss/Convention-partnership/actions/workflows/ci.yml)
 
 ---
 
@@ -135,7 +136,12 @@ L'application automatise l'extraction des données des conventions grâce à l'*
 
 ```
 Convention-partnership/
+├── .github/
+│   └── workflows/
+│       ├── ci.yml                    # Pipeline d'intégration continue
+│       └── deploy.yml                # Pipeline de déploiement continu
 ├── backend/                          # API FastAPI
+│   ├── tests/                        # Tests unitaires (pytest)
 │   ├── app/
 │   │   ├── main.py                   # Point d'entrée
 │   │   ├── database.py               # Configuration BDD
@@ -147,7 +153,8 @@ Convention-partnership/
 │   ├── alembic/                      # Migrations
 │   ├── requirements.txt
 │   ├── Dockerfile
-│   └── Dockerfile.prod
+│   └── Dockerfile.prod                # Production (Tesseract, sans --reload)
+
 │
 ├── frontend/                         # Application React
 │   ├── src/
@@ -159,10 +166,10 @@ Convention-partnership/
 │   │   └── i18n/                     # Traductions
 │   ├── package.json
 │   ├── Dockerfile
-│   └── Dockerfile.prod
+│   └── Dockerfile.prod               # Multi-stage (Vite -> Nginx)
 │
 ├── nginx/                            # Config reverse proxy
-│   └── nginx.conf
+│   └── nginx.conf                    # Configuration Nginx (Prod)
 │
 ├── uploads/                          # Fichiers uploadés
 │
@@ -383,16 +390,11 @@ Fichiers :
 
 ## 🧪 Tests
 
-### Backend
-```bash
-docker exec partnership_backend pytest
-```
+Le projet dispose d'une suite de tests automatisés (pytest) couvrant l'authentification, le CRUD des conventions et les droits d'accès par rôle.
 
-### Frontend
+### Lancer les tests en local (Docker)
 ```bash
-cd frontend
-npm test
-```
+docker compose exec backend pytest tests/ -v
 
 ### Tester le scheduler
 ```bash
@@ -487,7 +489,17 @@ Voir la section **Installation → Production** ci-dessus.
 5. Installer Docker + Git
 6. Cloner et lancer l'application
 
+### 🏭 Environnement de Production
 
+L'application est prête pour la production (images Docker multi-stage optimisées avec Nginx et Uvicorn sans `--reload`).
+
+**Statut de déploiement :** En attente de validation de l'UM5. 
+- **Option retenue :** Serveur On-Premise de l'Université Mohammed V.
+- **Pipeline CD :** Le workflow GitHub Actions (`deploy.yml`) est configuré et prêt. Dès que l'accès au serveur (IP, SSH) sera fourni par la DSI de l'UM5, il suffira d'ajouter les secrets sur GitHub pour automatiser le déploiement.
+
+**Exécution locale de la production :**
+```bash
+docker compose -f docker-compose.prod.yml up -d
 
 ---
 
