@@ -46,7 +46,7 @@ jobs:
         # On connecte l'application à la base de données du service GitHub
         TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/conventions_test
         SECRET_KEY: "cle_secrete_pour_les_tests_github"
-        GROQ_API_KEY: "gsk_fausse_cle_pour_les_tests
+        GROQ_API_KEY: "gsk_fausse_cle_pour_les_tests"
       run: |
         cd backend
         pytest tests/ -v
