@@ -1,8 +1,8 @@
 name: CD - Déploiement
 
 on:
-  push:
-    branches: [ "main", "master" ]
+  #push:
+  # branches: [ "main", "master" ]
   # On peut aussi le déclencher manuellement depuis GitHub
   workflow_dispatch: 
 
