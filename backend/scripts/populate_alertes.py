@@ -4,13 +4,15 @@ Peuple la table alertes pour toutes les conventions existantes.
 """
 import sys
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from datetime import datetime, timedelta
+
 from app.database import SessionLocal
-from app.models.convention import Convention
-from app.models.comite import Comite
 from app.models.alerte import Alerte
+from app.models.comite import Comite
+from app.models.convention import Convention
 
 
 def main():
@@ -111,7 +113,7 @@ def main():
         traitees = db.query(Alerte).filter(Alerte.traitee == True).count()
 
         print(f"{'=' * 60}")
-        print(f"📊 RÉCAP")
+        print("📊 RÉCAP")
         print(f"   Total    : {total}")
         print(f"   Actives  : {actives}   (à traiter)")
         print(f"   Traitées : {traitees}   (grisées)")

@@ -1,10 +1,11 @@
-from sqlalchemy.orm import Session
-from fastapi import Request
-from app.models.historique import Historique
-from app.schemas.historique import HistoriqueCreate
-from datetime import datetime, date
 import json
-from uuid import UUID  
+from datetime import date, datetime
+from uuid import UUID
+
+from fastapi import Request
+from sqlalchemy.orm import Session
+
+from app.models.historique import Historique
 
 
 class HistoriqueService:
@@ -58,9 +59,7 @@ class HistoriqueService:
             details_json = None
             if details:
                 def convert_to_serializable(obj):
-                    if isinstance(obj, datetime):
-                        return obj.isoformat()
-                    elif isinstance(obj, date):
+                    if isinstance(obj, datetime) or isinstance(obj, date):
                         return obj.isoformat()
                     elif isinstance(obj, UUID):
                         return str(obj)

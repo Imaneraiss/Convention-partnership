@@ -4,8 +4,9 @@ Script ULTIME :
 2. Convertit {xxx} en {{ xxx }} pour docxtpl/Jinja2
 """
 import re
-from docx import Document
 from pathlib import Path
+
+from docx import Document
 
 
 def fix_paragraph(paragraph, debug=True):

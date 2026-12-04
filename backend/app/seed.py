@@ -1,18 +1,22 @@
 import sys
+
 sys.path.insert(0, '/app')
 
+import uuid
+from datetime import date, datetime
+
+from app.auth import hash_password
 from app.database import SessionLocal
-from app.models.user import User
-from app.models.convention import Convention
-from app.models.partenaire import Partenaire
-from app.models.comite import Comite
+
 # from app.models.reunion import Reunion  # ❌ SUPPRIMER
 from app.models.alerte import Alerte
 from app.models.budget import Budget
+from app.models.comite import Comite
+from app.models.convention import Convention
 from app.models.historique import Historique
-from app.auth import hash_password
-import uuid
-from datetime import date, datetime
+from app.models.partenaire import Partenaire
+from app.models.user import User
+
 
 def seed():
     db = SessionLocal()
@@ -403,18 +407,18 @@ def seed():
         db.commit()
 
         print("✅ Seed terminé avec succès !")
-        print(f"   - 4 utilisateurs créés")
-        print(f"   - 5 conventions créées")
-        print(f"   - 5 partenaires créés")
-        print(f"   - 3 budgets créés")
-        print(f"   - 3 comités créés")
-        print(f"   - 3 alertes créées")
-        print(f"   - 4 historiques créés")
-        print(f"\n🔑 Identifiants de connexion:")
-        print(f"   imane@um5.ac.ma / password123 (Admin)")
-        print(f"   ahmed@um5.ac.ma / password123 (Chargé)")
-        print(f"   fatima@um5.ac.ma / password123 (SG)")
-        print(f"   president@um5.ac.ma / password123 (Président)")
+        print("   - 4 utilisateurs créés")
+        print("   - 5 conventions créées")
+        print("   - 5 partenaires créés")
+        print("   - 3 budgets créés")
+        print("   - 3 comités créés")
+        print("   - 3 alertes créées")
+        print("   - 4 historiques créés")
+        print("\n🔑 Identifiants de connexion:")
+        print("   imane@um5.ac.ma / password123 (Admin)")
+        print("   ahmed@um5.ac.ma / password123 (Chargé)")
+        print("   fatima@um5.ac.ma / password123 (SG)")
+        print("   president@um5.ac.ma / password123 (Président)")
 
     except Exception as e:
         db.rollback()

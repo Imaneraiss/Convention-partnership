@@ -1,9 +1,12 @@
 import uuid
-from sqlalchemy import Column, String, ForeignKey, DateTime, Text
+from datetime import datetime
+
+from sqlalchemy import Column, DateTime, ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+
 from app.database import Base
-from datetime import datetime
+
 
 class Historique(Base):
     __tablename__ = "historique"

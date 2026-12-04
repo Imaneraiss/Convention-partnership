@@ -5,18 +5,19 @@ Revises: 9a707899ae03
 Create Date: 2026-08-14 00:31:51.299903
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
+
+import sqlalchemy as sa
+from sqlalchemy import text
+from sqlalchemy.dialects import postgresql
 
 from alembic import op
-import sqlalchemy as sa
-from sqlalchemy.dialects import postgresql
-from sqlalchemy import text
 
 # revision identifiers, used by Alembic.
 revision: str = 'bb4e78ace6c0'
-down_revision: Union[str, Sequence[str], None] = '9a707899ae03'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = '9a707899ae03'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 # ═══════════════════════════════════════════════════════════

@@ -49,11 +49,13 @@ jobs:
       run: |
         cd backend
         pytest tests/ -v
-
+    
     - name: Lint with Ruff (Qualité du code)
       run: |
         pip install ruff
-        ruff check backend/
+        cd backend
+        # Ruff lira automatiquement le pyproject.toml et ignorera les règles inutiles
+        ruff check . 
 
     # ÉTAPE AJOUTÉE : On construit l'image pour que Trivy puisse la scanner
     - name: Build Docker image for scanning

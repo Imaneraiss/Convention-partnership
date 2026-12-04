@@ -1,8 +1,9 @@
 import os
-from dotenv import load_dotenv
 import smtplib
-from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
+from email.mime.text import MIMEText
+
+from dotenv import load_dotenv
 
 # Charger les variables d'environnement
 load_dotenv()

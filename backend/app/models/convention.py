@@ -1,9 +1,12 @@
+import enum
 import uuid
-from sqlalchemy import Column, String, Boolean, Date, ForeignKey, Enum, JSON, Integer
+
+from sqlalchemy import JSON, Boolean, Column, Date, ForeignKey, Integer, String
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+
 from app.database import Base
-import enum
+
 
 class StatutConvention(enum.Enum):
     EN_COURS = "EN_COURS"

@@ -1,6 +1,8 @@
+
 from sqlalchemy.orm import Session
-from app.models import Convention, Partenaire, Budget
-from datetime import datetime
+
+from app.models import Convention
+
 
 class StatistiquesService:
     def __init__(self, db: Session):

@@ -1,16 +1,15 @@
+import json
+from uuid import UUID
+
 from fastapi import APIRouter, Depends, Request
 from sqlalchemy.orm import Session
-from typing import List
-from uuid import UUID
-import json
 
+from app.auth import get_current_user
 from app.database import get_db
+from app.models.convention import Convention
 from app.models.historique import Historique
 from app.models.user import User
-from app.models.convention import Convention
 from app.schemas.historique import HistoriqueCreate, HistoriqueResponse
-from app.auth import get_current_user
-from app.services.historique_service import HistoriqueService
 
 router = APIRouter(prefix="/api/historique", tags=["Historique"])
 
@@ -18,8 +17,8 @@ router = APIRouter(prefix="/api/historique", tags=["Historique"])
 # ═══════════════════════════════════════════════════════════
 # GET - Tout l'historique
 # ═══════════════════════════════════════════════════════════
-@router.get("", response_model=List[HistoriqueResponse])
-@router.get("/", response_model=List[HistoriqueResponse], include_in_schema=False)
+@router.get("", response_model=list[HistoriqueResponse])
+@router.get("/", response_model=list[HistoriqueResponse], include_in_schema=False)
 def get_historique(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
@@ -62,7 +61,7 @@ def get_historique(
 # ═══════════════════════════════════════════════════════════
 # GET - Par utilisateur
 # ═══════════════════════════════════════════════════════════
-@router.get("/user/{user_id}", response_model=List[HistoriqueResponse])
+@router.get("/user/{user_id}", response_model=list[HistoriqueResponse])
 def get_historique_by_user(
     user_id: UUID,
     db: Session = Depends(get_db),
@@ -105,7 +104,7 @@ def get_historique_by_user(
 # ═══════════════════════════════════════════════════════════
 # GET - Par convention
 # ═══════════════════════════════════════════════════════════
-@router.get("/convention/{convention_id}", response_model=List[HistoriqueResponse])
+@router.get("/convention/{convention_id}", response_model=list[HistoriqueResponse])
 def get_historique_by_convention(
     convention_id: UUID,
     db: Session = Depends(get_db),

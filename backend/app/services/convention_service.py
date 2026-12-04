@@ -1,6 +1,9 @@
 from datetime import datetime, timedelta
+
 from sqlalchemy.orm import Session
+
 from app.models.convention import Convention
+
 
 class ConventionService:
     

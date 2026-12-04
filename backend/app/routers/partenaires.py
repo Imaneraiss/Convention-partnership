@@ -1,13 +1,17 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
-from typing import List
 from uuid import UUID
 
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.auth import get_current_user
 from app.database import get_db
 from app.models.partenaire import Partenaire
 from app.models.user import User
-from app.schemas.partenaire import PartenaireCreate, PartenaireUpdate, PartenaireResponse
-from app.auth import get_current_user
+from app.schemas.partenaire import (
+    PartenaireCreate,
+    PartenaireResponse,
+    PartenaireUpdate,
+)
 
 router = APIRouter(
     prefix="/api/partenaires",
@@ -18,8 +22,8 @@ router = APIRouter(
 # ═══════════════════════════════════════════════════════════
 # GET — Liste tous les partenaires
 # ═══════════════════════════════════════════════════════════
-@router.get("", response_model=List[PartenaireResponse])
-@router.get("/", response_model=List[PartenaireResponse], include_in_schema=False)
+@router.get("", response_model=list[PartenaireResponse])
+@router.get("/", response_model=list[PartenaireResponse], include_in_schema=False)
 def get_partenaires(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)

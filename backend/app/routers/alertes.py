@@ -1,17 +1,17 @@
-from fastapi import APIRouter, Depends, HTTPException, Request
-from sqlalchemy.orm import Session
-from typing import List
-from uuid import UUID
 from datetime import datetime, timedelta
-from sqlalchemy import or_
+from uuid import UUID
 
+from fastapi import APIRouter, Depends, HTTPException, Request
+from sqlalchemy import or_
+from sqlalchemy.orm import Session
+
+from app.auth import get_current_user, require_role
 from app.database import get_db
 from app.models.alerte import Alerte
-from app.models.user import User
-from app.models.convention import Convention
 from app.models.comite import Comite
-from app.schemas.alerte import AlerteCreate, AlerteUpdate, AlerteResponse
-from app.auth import get_current_user, require_role
+from app.models.convention import Convention
+from app.models.user import User
+from app.schemas.alerte import AlerteCreate, AlerteResponse, AlerteUpdate
 from app.services.email_service import EmailService
 from app.services.historique_service import HistoriqueService
 
@@ -21,8 +21,8 @@ router = APIRouter(prefix="/api/alertes", tags=["Alertes"])
 # ═══════════════════════════════════════════════════════════
 # GET - TOUTES LES ALERTES (avec filtre)
 # ═══════════════════════════════════════════════════════════
-@router.get("", response_model=List[AlerteResponse])
-@router.get("/", response_model=List[AlerteResponse], include_in_schema=False)
+@router.get("", response_model=list[AlerteResponse])
+@router.get("/", response_model=list[AlerteResponse], include_in_schema=False)
 def get_alertes(
     db: Session = Depends(get_db), 
     current_user: User = Depends(get_current_user)
@@ -91,7 +91,7 @@ def create_alerte(
 # ═══════════════════════════════════════════════════════════
 # GET - Alertes par convention (avec filtre)
 # ═══════════════════════════════════════════════════════════
-@router.get("/convention/{convention_id}", response_model=List[AlerteResponse])
+@router.get("/convention/{convention_id}", response_model=list[AlerteResponse])
 def get_alertes_by_convention(
     convention_id: UUID,
     db: Session = Depends(get_db),

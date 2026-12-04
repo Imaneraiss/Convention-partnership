@@ -2,11 +2,12 @@
 Import d'un fichier Excel minimal (Partenaire + Objet) → conventions NON SIGNÉES.
 Utilisation : python /app/import_non_signees.py /app/non_signees.xlsx
 """
-import sys
 import re
-import pandas as pd
-from datetime import datetime, date
+import sys
+from datetime import datetime
 from pathlib import Path
+
+import pandas as pd
 
 # ✅ CORRECTION : remonter 1 seul niveau (le fichier est dans /app/)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -15,7 +16,6 @@ from app.database import SessionLocal
 from app.models.convention import Convention
 from app.models.partenaire import Partenaire
 from app.models.user import User
-
 
 # ═══════════════════════════════════════════════════════════
 # HELPERS
@@ -130,10 +130,10 @@ def import_non_signees(excel_path, sheet_name=0):
             print(f"⚠️ Fallback : Objet = '{col_objet}' (colonne 3)")
 
         print(f"🔍 Colonnes du fichier : {list(df.columns)}")
-        print(f"🔍 Colonnes utilisées :")
+        print("🔍 Colonnes utilisées :")
         print(f"   Partenaire : {col_partenaire}")
         print(f"   Objet      : {col_objet}")
-        print(f"   Signé      : NON (toutes non signées)\n")
+        print("   Signé      : NON (toutes non signées)\n")
 
         if not col_partenaire:
             print("❌ Impossible de détecter la colonne Partenaire.")
@@ -206,7 +206,7 @@ def import_non_signees(excel_path, sheet_name=0):
         db.commit()
 
         print(f"\n{'=' * 70}")
-        print(f"✅ IMPORT TERMINÉ")
+        print("✅ IMPORT TERMINÉ")
         print(f"   ✅ {imported} conventions non signées créées")
         print(f"   ⏭️  {skipped} lignes ignorées")
         print(f"   ❌ {errors} erreurs")

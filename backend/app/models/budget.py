@@ -1,8 +1,11 @@
 import uuid
-from sqlalchemy import Column, String, Float, ForeignKey, Text
+
+from sqlalchemy import Column, Float, ForeignKey, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+
 from app.database import Base
+
 
 class Budget(Base):
     __tablename__ = "budgets"

@@ -1,14 +1,22 @@
+import logging
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from contextlib import asynccontextmanager
-import logging
 
-from app.routers import conventions
-from app.routers import alertes, budget, comites, fichiers, users, auth
-from app.routers import historique
-from app.routers import statistiques
-from app.routers import partenaires
-from app.routers import notifications
+from app.routers import (
+    alertes,
+    auth,
+    budget,
+    comites,
+    conventions,
+    fichiers,
+    historique,
+    notifications,
+    partenaires,
+    statistiques,
+    users,
+)
 from app.services.scheduler_service import start_scheduler, stop_scheduler
 
 # ═══════════════════════════════════════════════════════════
@@ -91,10 +99,7 @@ def test_scheduler():
     Déclenche manuellement les 2 jobs du scheduler
     pour tester SANS attendre 08h00
     """
-    from app.services.scheduler_service import (
-        check_expiration_job,
-        check_reunions_job
-    )
+    from app.services.scheduler_service import check_expiration_job, check_reunions_job
     print("\n" + "🧪" * 30)
     print("🧪 TEST MANUEL DU SCHEDULER")
     print("🧪" * 30)

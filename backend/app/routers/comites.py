@@ -1,20 +1,26 @@
 from datetime import datetime
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from typing import List
-from uuid import UUID
-from app.database import get_db
-from app.models.comite import Comite 
-from app.models.user import User
-from app.schemas.comite import ComiteCreate, ComiteUpdate, ComiteResponse, MembreUM5, MembrePartenaire
+
 from app.auth import get_current_user
+from app.database import get_db
+from app.models.comite import Comite
+from app.models.user import User
+from app.schemas.comite import (
+    ComiteCreate,
+    ComiteResponse,
+    ComiteUpdate,
+    MembrePartenaire,
+    MembreUM5,
+)
 from app.services.historique_service import HistoriqueService
 
 router = APIRouter(prefix="/api/comites", tags=["Comités"])
 
 # ✅ GET - Liste de tous les comités
-@router.get("/", response_model=List[ComiteResponse])
+@router.get("/", response_model=list[ComiteResponse])
 def get_comites(
     db: Session = Depends(get_db), 
     current_user: User = Depends(get_current_user)
@@ -34,7 +40,7 @@ def get_comite(
     return comite
 
 # ✅ GET - Comités par convention
-@router.get("/convention/{convention_id}", response_model=List[ComiteResponse])
+@router.get("/convention/{convention_id}", response_model=list[ComiteResponse])
 def get_comites_by_convention(
     convention_id: UUID,
     db: Session = Depends(get_db),
@@ -118,9 +124,7 @@ def update_comite(
     
     # Appliquer les modifications
     for key, value in update_data.items():
-        if key == 'membres_um5':
-            update_data[key] = [m.model_dump() if hasattr(m, 'model_dump') else m for m in value]
-        elif key == 'membres_partenaires':
+        if key == 'membres_um5' or key == 'membres_partenaires':
             update_data[key] = [m.model_dump() if hasattr(m, 'model_dump') else m for m in value]
         elif key == 'reunions':
             update_data[key] = [r.model_dump() if hasattr(r, 'model_dump') else r for r in (value or [])]

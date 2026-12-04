@@ -3,10 +3,11 @@
 # Utilise docxtpl pour remplir les templates
 # ═══════════════════════════════════════════════════════════
 
-from docxtpl import DocxTemplate
-from io import BytesIO
 from datetime import datetime
+from io import BytesIO
 from pathlib import Path
+
+from docxtpl import DocxTemplate
 
 
 class WordExportService:

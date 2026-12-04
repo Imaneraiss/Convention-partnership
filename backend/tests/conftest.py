@@ -1,12 +1,14 @@
+import os
+
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
-from app.main import app
-from app.database import Base, get_db
-from app.models.user import User
+
 from app.auth import hash_password
-import os
+from app.database import Base, get_db
+from app.main import app
+from app.models.user import User
 
 # Utilise l'URL de test définie dans docker-compose (db_test) ou une valeur par défaut
 TEST_DATABASE_URL = os.getenv("TEST_DATABASE_URL", "postgresql://postgres:postgres@db_test:5432/conventions_test")

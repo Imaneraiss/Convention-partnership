@@ -1,12 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
-from typing import List
 from uuid import UUID
 
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.auth import get_current_user, hash_password, require_admin
 from app.database import get_db
 from app.models.user import User
-from app.schemas.user import ChangePasswordSchema, UserCreate, UserUpdate, UserResponse
-from app.auth import get_current_user, hash_password, require_admin
+from app.schemas.user import ChangePasswordSchema, UserCreate, UserResponse, UserUpdate
 
 router = APIRouter(prefix="/api/users", tags=["Utilisateurs"])
 
@@ -14,8 +14,8 @@ router = APIRouter(prefix="/api/users", tags=["Utilisateurs"])
 # ═══════════════════════════════════════════════════════════
 # GET — Liste tous les utilisateurs (✅ CORRIGÉ 307)
 # ═══════════════════════════════════════════════════════════
-@router.get("", response_model=List[UserResponse])
-@router.get("/", response_model=List[UserResponse], include_in_schema=False)
+@router.get("", response_model=list[UserResponse])
+@router.get("/", response_model=list[UserResponse], include_in_schema=False)
 def get_users(
     db: Session = Depends(get_db),
     current_user: User = Depends(require_admin)

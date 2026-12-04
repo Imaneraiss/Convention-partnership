@@ -1,9 +1,10 @@
 import uuid
-from sqlalchemy import Column, String, Boolean, Date, ForeignKey, Table
+
+from sqlalchemy import Boolean, Column, Date, ForeignKey, String, Table
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+
 from app.database import Base
-from app.models.enums import TypeAlerte
 
 # Table de liaison — alerte ↔ utilisateurs destinataires
 alerte_destinataires = Table(

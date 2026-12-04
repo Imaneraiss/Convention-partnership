@@ -1,10 +1,13 @@
 # app/models/fichier.py
 import uuid
-from sqlalchemy import Column, String, ForeignKey, DateTime, Integer, Text
+from datetime import datetime
+
+from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, Text
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import relationship
+
 from app.database import Base
-from datetime import datetime
+
 
 class Fichier(Base):
     __tablename__ = "fichiers"

@@ -1,0 +1,20 @@
+
+
+[lint]
+# On ignore les règles qui ne s'appliquent pas à notre projet
+ignore = [
+    "B008",    # FastAPI utilise Depends() dans les arguments par défaut
+    "EXE002",  # Problème de permissions Windows/Linux
+    "BLE001",  # On attrape volontairement les Exceptions globales
+    "RUF012",  # Listes/dictionnaires de classe constants
+    "RUF013",  # Annotations Optional implicites
+    "FURB162", # Format de date spécifique
+    "DTZ003",  # Utilisation de datetime.utcnow()
+    "SIM101",  # Plusieurs isinstance()
+    "TRY201",  # raise e
+    "PLW1508", # Type de variable d'environnement
+    "F401",    # Imports inutilisés dans __init__.py (nécessaires pour SQLAlchemy)
+    "F841",    # Variables assignées mais non utilisées (scripts)
+    "E722",    # except: nu (utilisé dans le script Excel)
+    "S110"     # try-except-pass (utilisé dans le script Excel)
+]

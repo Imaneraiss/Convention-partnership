@@ -1,9 +1,10 @@
 # app/services/scheduler_service.py
-from apscheduler.schedulers.background import BackgroundScheduler
-from apscheduler.triggers.cron import CronTrigger
-from datetime import datetime, timedelta
 import logging
 import traceback
+from datetime import datetime, timedelta
+
+from apscheduler.schedulers.background import BackgroundScheduler
+from apscheduler.triggers.cron import CronTrigger
 
 logger = logging.getLogger(__name__)
 
@@ -16,9 +17,9 @@ def check_expiration_job():
     et crée les alertes + envoie les emails.
     """
     from app.database import SessionLocal
-    from app.models.convention import Convention
-    from app.models.comite import Comite
     from app.models.alerte import Alerte
+    from app.models.comite import Comite
+    from app.models.convention import Convention
     from app.services.email_service import EmailService
 
     logger.info("=" * 60)
@@ -104,9 +105,9 @@ def check_reunions_job():
     et crée les alertes + envoie les emails.
     """
     from app.database import SessionLocal
+    from app.models.alerte import Alerte
     from app.models.comite import Comite
     from app.models.convention import Convention
-    from app.models.alerte import Alerte
     from app.services.email_service import EmailService
 
     logger.info("=" * 60)

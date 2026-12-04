@@ -1,8 +1,8 @@
-import os
-from sendgrid import SendGridAPIClient
-from sendgrid.helpers.mail import Mail, Email, To, Content
-from typing import List
 import logging
+import os
+
+from sendgrid import SendGridAPIClient
+from sendgrid.helpers.mail import Content, Email, Mail, To
 
 logger = logging.getLogger(__name__)
 
@@ -14,7 +14,7 @@ class EmailService:
         self.sendgrid_client = SendGridAPIClient(api_key) if api_key else None
         self.from_email = os.getenv("FROM_EMAIL", "alertes.partenariats.um5@gmail.com")
     
-    def send_email(self, to_emails: List[str], subject: str, html_content: str) -> bool:
+    def send_email(self, to_emails: list[str], subject: str, html_content: str) -> bool:
         """
         Envoyer un email via l'API REST SendGrid
         """
@@ -56,8 +56,8 @@ def send_expiration_alert(self, convention, comites, rappel_type: str) -> bool:
     Envoyer l'alerte d'expiration UNIQUEMENT aux chargés de partenariat.
     ⚠️ Les membres des comités (internes + externes) sont IGNORÉS.
     """
-    from app.models.user import User
     from app.database import SessionLocal
+    from app.models.user import User
     
     db = SessionLocal()
     try:
@@ -193,7 +193,7 @@ def send_expiration_alert(self, convention, comites, rappel_type: str) -> bool:
         return sujet, corps
     
     # ─── ALERTE MANUELLE ───
-    def send_manual_alert(self, emails: List[str], sujet: str, corps: str) -> bool:
+    def send_manual_alert(self, emails: list[str], sujet: str, corps: str) -> bool:
         """
         Envoyer une alerte manuelle personnalisée
         """
@@ -213,8 +213,8 @@ def send_expiration_alert(self, convention, comites, rappel_type: str) -> bool:
     # ═══════════════════════════════════════════════════════════
     def send_sg_update_notification(self, convention, sg_user) -> bool:
         """Envoie UN SEUL email aux chargés quand le SG modifie le budget."""
-        from app.models.user import User
         from app.database import SessionLocal
+        from app.models.user import User
         
         db = SessionLocal()
         try:

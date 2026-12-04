@@ -1,20 +1,22 @@
-from fastapi import APIRouter, Depends, UploadFile, File, HTTPException, Request
-from sqlalchemy.orm import Session
-from typing import List, Optional
+import os
+import shutil
+import uuid
+from datetime import datetime
 from uuid import UUID
-import os, shutil, uuid
-from datetime import datetime, timedelta
-from fastapi.responses import FileResponse
 
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
+from fastapi.responses import FileResponse
+from sqlalchemy.orm import Session
+
+from app.auth import get_current_user
 from app.database import get_db
+from app.models.comite import Comite
+from app.models.convention import Convention
 from app.models.fichier import Fichier
 from app.models.user import User
 from app.schemas.fichier import FichierResponse
-from app.auth import get_current_user
-from app.services.ocr_service import process_document
-from app.models.convention import Convention
-from app.models.comite import Comite
 from app.services.historique_service import HistoriqueService
+from app.services.ocr_service import process_document
 
 router = APIRouter(prefix="/api/fichiers", tags=["Fichiers"])
 
@@ -34,10 +36,10 @@ ALLOWED_TYPES = [
 def upload_fichier(
     request: Request,
     file: UploadFile = File(...),
-    convention_id: Optional[UUID] = None,
-    reunion_id: Optional[UUID] = None,
-    budget_id: Optional[UUID] = None,
-    comite_id: Optional[UUID] = None,
+    convention_id: UUID | None = None,
+    reunion_id: UUID | None = None,
+    budget_id: UUID | None = None,
+    comite_id: UUID | None = None,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
@@ -140,7 +142,7 @@ def upload_fichier(
 # ═══════════════════════════════════════════════════════════
 # GET - Fichiers par convention
 # ═══════════════════════════════════════════════════════════
-@router.get("/convention/{convention_id}", response_model=List[FichierResponse])
+@router.get("/convention/{convention_id}", response_model=list[FichierResponse])
 def get_fichiers_convention(
     convention_id: UUID,
     db: Session = Depends(get_db),
@@ -152,7 +154,7 @@ def get_fichiers_convention(
 # ═══════════════════════════════════════════════════════════
 # GET - Fichiers par budget
 # ═══════════════════════════════════════════════════════════
-@router.get("/budget/{budget_id}", response_model=List[FichierResponse])
+@router.get("/budget/{budget_id}", response_model=list[FichierResponse])
 def get_fichiers_budget(
     budget_id: UUID,
     db: Session = Depends(get_db),
@@ -164,7 +166,7 @@ def get_fichiers_budget(
 # ═══════════════════════════════════════════════════════════
 # GET - Fichiers par comité
 # ═══════════════════════════════════════════════════════════
-@router.get("/comite/{comite_id}", response_model=List[FichierResponse])
+@router.get("/comite/{comite_id}", response_model=list[FichierResponse])
 def get_fichiers_comite(
     comite_id: UUID,
     db: Session = Depends(get_db),

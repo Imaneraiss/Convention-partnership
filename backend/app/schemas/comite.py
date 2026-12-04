@@ -1,11 +1,13 @@
-from pydantic import BaseModel, EmailStr, Field
-from typing import Optional, List, Any, Union
 from datetime import date
+from typing import Any
 from uuid import UUID, uuid4
+
+from pydantic import BaseModel, Field
+
 
 # ✅ Schéma pour un PV
 class PV(BaseModel):
-    id: Optional[str] = None
+    id: str | None = None
     nom: str
     titre: str
     date: str
@@ -15,29 +17,29 @@ class PV(BaseModel):
 
 # ✅ Schéma pour une réunion
 class Reunion(BaseModel):
-    id: Union[str, int] 
+    id: str | int 
     date: str
-    pv: Optional[PV] = None
+    pv: PV | None = None
     
     class Config:
         from_attributes = True
 
 # ✅ Schéma pour un membre UM5
 class MembreUM5(BaseModel):
-    id: Optional[str] = Field(default_factory=lambda: str(uuid4()))
+    id: str | None = Field(default_factory=lambda: str(uuid4()))
     nom: str
-    email: Optional[str] = ''              # ← EmailStr → str, optionnel
-    etablissement: Optional[str] = ''  
+    email: str | None = ''              # ← EmailStr → str, optionnel
+    etablissement: str | None = ''  
     
     class Config:
         from_attributes = True
 
 # ✅ Schéma pour un membre partenaire
 class MembrePartenaire(BaseModel):
-    id: Optional[str] = Field(default_factory=lambda: str(uuid4()))
+    id: str | None = Field(default_factory=lambda: str(uuid4()))
     nom: str
-    email: Optional[str] = ''              # ← EmailStr → str, optionnel
-    organisme: Optional[str] = ''    
+    email: str | None = ''              # ← EmailStr → str, optionnel
+    organisme: str | None = ''    
     
     class Config:
         from_attributes = True
@@ -45,38 +47,38 @@ class MembrePartenaire(BaseModel):
 # ✅ Schema pour créer un comité
 class ComiteCreate(BaseModel):
     type: str
-    frequence: Optional[str] = None
+    frequence: str | None = None
     convention_id: UUID
-    taches: List[str] = []
-    reunions: List[Reunion] = []
-    date_debut: Optional[date] = None
-    prochaine_reunion: Optional[date] = None
-    membres_um5: List[MembreUM5] = []
-    membres_partenaires: List[MembrePartenaire] = []
+    taches: list[str] = []
+    reunions: list[Reunion] = []
+    date_debut: date | None = None
+    prochaine_reunion: date | None = None
+    membres_um5: list[MembreUM5] = []
+    membres_partenaires: list[MembrePartenaire] = []
 
 # ✅ Schema pour modifier un comité - AVEC reunions (Any pour flexibilité)
 class ComiteUpdate(BaseModel):
-    type: Optional[str] = None
-    frequence: Optional[str] = None
-    taches: Optional[List[str]] = None
-    reunions: Optional[Any] = None  # ✅ Utiliser Any pour accepter tout format
-    date_debut: Optional[date] = None
-    prochaine_reunion: Optional[date] = None
-    membres_um5: Optional[List[MembreUM5]] = None
-    membres_partenaires: Optional[List[MembrePartenaire]] = None
+    type: str | None = None
+    frequence: str | None = None
+    taches: list[str] | None = None
+    reunions: Any | None = None  # ✅ Utiliser Any pour accepter tout format
+    date_debut: date | None = None
+    prochaine_reunion: date | None = None
+    membres_um5: list[MembreUM5] | None = None
+    membres_partenaires: list[MembrePartenaire] | None = None
 
 # ✅ Schema pour retourner un comité
 class ComiteResponse(BaseModel):
     id: UUID
     type: str
-    frequence: Optional[str] = None
+    frequence: str | None = None
     convention_id: UUID
-    taches: List[str] = []
-    reunions: List[Reunion] = []
-    date_debut: Optional[date] = None
-    prochaine_reunion: Optional[date] = None
-    membres_um5: List[MembreUM5] = []
-    membres_partenaires: List[MembrePartenaire] = []
+    taches: list[str] = []
+    reunions: list[Reunion] = []
+    date_debut: date | None = None
+    prochaine_reunion: date | None = None
+    membres_um5: list[MembreUM5] = []
+    membres_partenaires: list[MembrePartenaire] = []
 
     class Config:
         from_attributes = True

@@ -5,17 +5,17 @@ Revises: ea316a52f7af
 Create Date: 2026-09-18 16:06:09.107892
 
 """
-from typing import Sequence, Union
+from collections.abc import Sequence
 
-from alembic import op
 import sqlalchemy as sa
 
+from alembic import op
 
 # revision identifiers, used by Alembic.
 revision: str = 'b625ac3585c1'
-down_revision: Union[str, Sequence[str], None] = 'ea316a52f7af'
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
+down_revision: str | Sequence[str] | None = 'ea316a52f7af'
+branch_labels: str | Sequence[str] | None = None
+depends_on: str | Sequence[str] | None = None
 
 
 def upgrade() -> None:

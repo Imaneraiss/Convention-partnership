@@ -1,31 +1,33 @@
-from pydantic import BaseModel
-from typing import Optional, Dict, Any, Union
 from datetime import datetime
+from typing import Any
 from uuid import UUID
+
+from pydantic import BaseModel
+
 
 # ─── CRÉATION ───
 class HistoriqueCreate(BaseModel):
     action: str  # creation, modification, suppression, upload, download, consultation
-    description: Optional[str] = None
-    details: Optional[Union[Dict[str, Any], str, None]] = None  # ✅ Accepter dict OU string
-    convention_id: Optional[UUID] = None
+    description: str | None = None
+    details: dict[str, Any] | str | None = None  # ✅ Accepter dict OU string
+    convention_id: UUID | None = None
 
 # ─── RÉPONSE ───
 class HistoriqueResponse(BaseModel):
     id: UUID
     action: str
-    description: Optional[str] = None
-    details: Optional[Union[Dict[str, Any], str, None]] = None  # ✅ Accepter dict OU string
+    description: str | None = None
+    details: dict[str, Any] | str | None = None  # ✅ Accepter dict OU string
     date_action: datetime
     user_id: UUID
-    convention_id: Optional[UUID] = None
-    ip_address: Optional[str] = None
-    statut: Optional[str] = None
+    convention_id: UUID | None = None
+    ip_address: str | None = None
+    statut: str | None = None
     
     # Champs pour le frontend (jointure)
-    utilisateur_nom: Optional[str] = None
-    utilisateur_email: Optional[str] = None
-    convention_intitule: Optional[str] = None
+    utilisateur_nom: str | None = None
+    utilisateur_email: str | None = None
+    convention_intitule: str | None = None
 
     class Config:
         from_attributes = True

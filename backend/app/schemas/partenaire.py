@@ -1,25 +1,26 @@
-from pydantic import BaseModel
-from typing import Optional
 from uuid import UUID
+
+from pydantic import BaseModel
+
 
 class PartenaireBase(BaseModel):
     nom: str
     type: str  # ONG, PRIVE, PUBLIC, SEMI_PUBLIC
-    ville: Optional[str] = None
-    region: Optional[str] = None
-    pays: Optional[str] = None
+    ville: str | None = None
+    region: str | None = None
+    pays: str | None = None
 
 class PartenaireCreate(PartenaireBase):
     convention_id: UUID
 
 class PartenaireUpdate(BaseModel):
-    nom: Optional[str] = None
-    type: Optional[str] = None
-    ville: Optional[str] = None
-    region: Optional[str] = None
-    pays: Optional[str] = None
-    signataire: Optional[str] = None
-    convention_id: Optional[UUID] = None
+    nom: str | None = None
+    type: str | None = None
+    ville: str | None = None
+    region: str | None = None
+    pays: str | None = None
+    signataire: str | None = None
+    convention_id: UUID | None = None
 
 class PartenaireResponse(PartenaireBase):
     id: UUID

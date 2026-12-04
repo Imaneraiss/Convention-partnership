@@ -1,17 +1,14 @@
-from fastapi import APIRouter, Depends, Query, Response
-from sqlalchemy.orm import Session
-from typing import Optional
-import pandas as pd
 from io import BytesIO
-import openpyxl
-from reportlab.lib.pagesizes import A4
-from reportlab.pdfgen import canvas
+
+import pandas as pd
+from fastapi import APIRouter, Depends, Query, Response
 from reportlab.lib import colors
-from reportlab.platypus import SimpleDocTemplate, Table, TableStyle, Paragraph, Spacer
+from reportlab.lib.pagesizes import A4
 from reportlab.lib.styles import getSampleStyleSheet
+from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
+from sqlalchemy.orm import Session
 
 from app.database import get_db
-from app.models import Convention, Partenaire, Budget
 from app.services.statistiques_service import StatistiquesService
 
 router = APIRouter(prefix="/api/statistiques", tags=["Statistiques"])
@@ -24,9 +21,9 @@ router = APIRouter(prefix="/api/statistiques", tags=["Statistiques"])
 @router.get("")
 @router.get("/", include_in_schema=False)
 def get_statistiques(
-    periode: Optional[str] = Query("all", description="Période: all, 2026, 2025, 2024, personnalise"),
-    date_debut: Optional[str] = Query(None),
-    date_fin: Optional[str] = Query(None),
+    periode: str | None = Query("all", description="Période: all, 2026, 2025, 2024, personnalise"),
+    date_debut: str | None = Query(None),
+    date_fin: str | None = Query(None),
     db: Session = Depends(get_db)
 ):
     """Récupérer toutes les statistiques"""
@@ -41,11 +38,11 @@ def get_statistiques(
 def export_statistiques(
     format: str = Query("excel", description="Format: excel, pdf, word"),
     type: str = Query("plat", description="Type: plat, croise"),
-    periode: Optional[str] = Query("all"),
-    date_debut: Optional[str] = Query(None),
-    date_fin: Optional[str] = Query(None),
-    correlation1: Optional[str] = Query(None),
-    correlation2: Optional[str] = Query(None),
+    periode: str | None = Query("all"),
+    date_debut: str | None = Query(None),
+    date_fin: str | None = Query(None),
+    correlation1: str | None = Query(None),
+    correlation2: str | None = Query(None),
     db: Session = Depends(get_db)
 ):
     """Exporter les statistiques"""
@@ -208,7 +205,7 @@ def export_word(data, type_analyse, correlation1, correlation2):
     """
 
     if data.get('par_type'):
-        html += f"""
+        html += """
         <h2>Type de convention</h2>
         <table>
             <tr><th>Type</th><th>Nombre</th><th>Pourcentage</th></tr>
@@ -218,7 +215,7 @@ def export_word(data, type_analyse, correlation1, correlation2):
         html += "</table>"
 
     if data.get('par_statut'):
-        html += f"""
+        html += """
         <h2>Statut</h2>
         <table>
             <tr><th>Statut</th><th>Nombre</th><th>Pourcentage</th></tr>

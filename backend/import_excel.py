@@ -2,21 +2,21 @@
 Import Excel multi-feuilles (2018 à 2026).
 Utilisation : python import_excel.py /app/conventions.xlsx
 """
-import sys
 import re
-import pandas as pd
-from datetime import datetime, date
+import sys
+from datetime import date, datetime
 from pathlib import Path
+
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).parent))
 
 from app.database import SessionLocal
+from app.models.budget import Budget
+from app.models.comite import Comite
 from app.models.convention import Convention
 from app.models.partenaire import Partenaire
-from app.models.comite import Comite
-from app.models.budget import Budget
 from app.models.user import User
-
 
 # ═══════════════════════════════════════════════════════════
 # NORMALISATION & DÉTECTION
@@ -420,7 +420,7 @@ def import_sheet(df, sheet_name, db, admin):
                         membres_partenaires=parse_membres(membres_suivi_part_val),
                         taches=[], reunions=[]
                     ))
-                    print(f"      👥 Comité SUIVI ajouté")
+                    print("      👥 Comité SUIVI ajouté")
 
             # ── Comité de PILOTAGE ──
             comite_pilot_cell      = clean(get_val(row, col_comite_pilot))      if col_comite_pilot      else ''
@@ -441,7 +441,7 @@ def import_sheet(df, sheet_name, db, admin):
                         membres_partenaires=parse_membres(membres_pilot_part_val),
                         taches=[], reunions=[]
                     ))
-                    print(f"      👥 Comité PILOTAGE ajouté")
+                    print("      👥 Comité PILOTAGE ajouté")
 
             imported += 1
 
@@ -487,7 +487,7 @@ def import_excel(excel_path):
             print(f"   → {i} importées, {s} ignorées, {e} erreurs")
 
         print(f"\n{'=' * 70}")
-        print(f"✅ IMPORT TERMINÉ")
+        print("✅ IMPORT TERMINÉ")
         print(f"   ✅ {total_imported} conventions")
         print(f"   ⏭️  {total_skipped} lignes ignorées")
         print(f"   ❌ {total_errors} erreurs")

@@ -1,16 +1,16 @@
 import os
-from typing import List, Optional
 from datetime import datetime
-from fastapi import BackgroundTasks
+
 from sqlalchemy.orm import Session
 
-from app.services.email_service import EmailService
-from app.models.convention import Convention
+from app.models.alerte import Alerte
 from app.models.comite import Comite
+from app.models.convention import Convention
+from app.models.enums import TypeAlerte
+
 # from app.models.reunion import Reunion  # ❌ SUPPRIMER
 from app.models.user import User
-from app.models.alerte import Alerte
-from app.models.enums import TypeAlerte
+from app.services.email_service import EmailService
 
 
 class AlerteService:
@@ -22,22 +22,22 @@ class AlerteService:
     # FONCTIONS INTERNES - RÉCUPÉRATION DES EMAILS
     # ──────────────────────────────────────────────
 
-    def _get_charges_emails(self) -> List[str]:
+    def _get_charges_emails(self) -> list[str]:
         """Récupère les emails de tous les Chargés de partenariat (rôle CHARGE)"""
         users = self.db.query(User).filter(User.role == "CHARGE").all()
         return [user.email for user in users if user.email]
 
-    def _get_etablissements_um5(self) -> List[str]:
+    def _get_etablissements_um5(self) -> list[str]:
         """Récupère les emails des établissements UM5"""
         emails_str = os.getenv("ETABLISSEMENTS_UM5_EMAILS", "")
         return [email.strip() for email in emails_str.split(",") if email.strip()]
 
-    def _get_finance_emails(self) -> List[str]:
+    def _get_finance_emails(self) -> list[str]:
         """Récupère les emails des services financiers"""
         emails_str = os.getenv("FINANCE_EMAILS", "")
         return [email.strip() for email in emails_str.split(",") if email.strip()]
 
-    def _get_committee_emails(self, comite: Comite) -> List[str]:
+    def _get_committee_emails(self, comite: Comite) -> list[str]:
         """Récupère tous les emails des membres d'un comité"""
         emails = []
         # ✅ Utiliser les champs JSON membres_um5 et membres_partenaires
@@ -166,7 +166,7 @@ class AlerteService:
 
     def verifier_expirations(self) -> dict:
         """Vérifier et envoyer les alertes d'expiration (T-3, T-2, T-1)"""
-        from datetime import datetime, timedelta
+        from datetime import datetime
         
         today = datetime.now().date()
         conventions = self.db.query(Convention).filter(
@@ -214,7 +214,7 @@ class AlerteService:
     # ALERTE MANUELLE
     # ──────────────────────────────────────────────
 
-    def alerte_manuelle(self, emails: List[str], sujet: str, corps: str, convention_id: str = None) -> bool:
+    def alerte_manuelle(self, emails: list[str], sujet: str, corps: str, convention_id: str = None) -> bool:
         """Alerte 6 : Envoyer une alerte manuelle personnalisée"""
         if not emails:
             return False

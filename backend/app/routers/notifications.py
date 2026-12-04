@@ -1,11 +1,12 @@
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.orm import Session
 from uuid import UUID
 
+from fastapi import APIRouter, Depends, HTTPException
+from sqlalchemy.orm import Session
+
+from app.auth import get_current_user
 from app.database import get_db
 from app.models.convention import Convention
 from app.models.user import User
-from app.auth import get_current_user
 from app.services.email_service import EmailService
 
 router = APIRouter(prefix="/api/notifications", tags=["Notifications"])
@@ -37,4 +38,4 @@ def notify_sg_update(
         }
     except Exception as e:
         print(f"❌ Erreur notification SG: {e}")
-        return {"success": False, "message": f"Erreur: {str(e)}"}
+        return {"success": False, "message": f"Erreur: {e!s}"}

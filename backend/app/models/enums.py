@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class TypeAlerte(str, Enum):
     DIFFUSION_CADRE = "DIFFUSION_CADRE"        # Envoi aux établissements UM5
     DIFFUSION_BUDGET = "DIFFUSION_BUDGET"      # Envoi aux services financiers

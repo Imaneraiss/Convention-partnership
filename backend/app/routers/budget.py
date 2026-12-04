@@ -1,14 +1,14 @@
-from typing import List
+
+from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
-from uuid import UUID
 
+from app.auth import get_current_user, require_role
 from app.database import get_db
 from app.models.budget import Budget
 from app.models.user import User
-from app.schemas.budget import BudgetCreate, BudgetUpdate, BudgetResponse
-from app.auth import get_current_user, require_role
+from app.schemas.budget import BudgetCreate, BudgetResponse, BudgetUpdate
 from app.services.historique_service import HistoriqueService
 
 router = APIRouter(prefix="/api/budgets", tags=["Budget"])

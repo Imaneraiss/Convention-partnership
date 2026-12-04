@@ -1,24 +1,26 @@
-from datetime import date, datetime
-from fastapi import APIRouter, Depends, HTTPException, Request, Query
-from sqlalchemy import extract
-from sqlalchemy.orm import Session, joinedload
-from sqlalchemy.exc import IntegrityError          # ⬅️ AJOUTÉ
-from typing import List, Dict, Any
-from uuid import UUID
-from fastapi.responses import StreamingResponse
-import pandas as pd
+from datetime import datetime
 from io import BytesIO
+from typing import Any
+from uuid import UUID
+
+import pandas as pd
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import StreamingResponse
+from sqlalchemy.exc import IntegrityError  # ⬅️ AJOUTÉ
+from sqlalchemy.orm import Session, joinedload
+
 from app.auth import get_current_user, require_role
-
-
-from app.services.historique_service import HistoriqueService
 from app.database import get_db
+from app.models.comite import Comite
 from app.models.convention import Convention
 from app.models.user import User
-from app.models.comite import Comite
-from app.schemas.convention import ConventionCreate, ConventionUpdate, ConventionResponse
-from app.auth import get_current_user
+from app.schemas.convention import (
+    ConventionCreate,
+    ConventionResponse,
+    ConventionUpdate,
+)
 from app.services.convention_service import ConventionService
+from app.services.historique_service import HistoriqueService
 
 router = APIRouter(
     prefix="/api/conventions",
@@ -29,8 +31,8 @@ router = APIRouter(
 # ═══════════════════════════════════════════════════════════
 # GET — Liste toutes les conventions avec les partenaires
 # ═══════════════════════════════════════════════════════════
-@router.get("", response_model=List[ConventionResponse])
-@router.get("/", response_model=List[ConventionResponse], include_in_schema=False)
+@router.get("", response_model=list[ConventionResponse])
+@router.get("/", response_model=list[ConventionResponse], include_in_schema=False)
 def get_conventions(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
@@ -162,12 +164,12 @@ def create_convention(
         db.commit()
         db.refresh(convention)
         print(f"✅ Convention créée avec numéro {numero_reference}")
-    except IntegrityError as e:
+    except IntegrityError:
         db.rollback()
         raise HTTPException(409, f"Le numéro {numero_reference} existe déjà.")
     except Exception as e:
         db.rollback()
-        raise HTTPException(500, f"Erreur lors de la création: {str(e)}")
+        raise HTTPException(500, f"Erreur lors de la création: {e!s}")
 
     # Historique (inchangé)
     try:
@@ -219,7 +221,7 @@ def update_convention(
         historique_service.log_action(
             user_id=current_user.id,
             action="modification",
-            description=f"Infos générales modifiées",
+            description="Infos générales modifiées",
             details={
                 "champs_modifies": champs_modifies,
                 "intitule": convention.intitule,
@@ -306,7 +308,7 @@ def update_all_statuses(
 # ═══════════════════════════════════════════════════════════
 @router.post("/export/excel")
 def export_conventions_excel(
-    data: List[Dict[str, Any]],
+    data: list[dict[str, Any]],
     request: Request,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
@@ -340,8 +342,7 @@ def export_conventions_excel(
             column_letter = column[0].column_letter
             for cell in column:
                 try:
-                    if len(str(cell.value)) > max_length:
-                        max_length = len(str(cell.value))
+                    max_length = max(max_length, len(str(cell.value)))
                 except:
                     pass
             adjusted_width = min(max_length + 2, 50)
@@ -483,5 +484,5 @@ def export_convention_word(
         traceback.print_exc()
         raise HTTPException(
             status_code=500,
-            detail=f"Erreur lors de la génération du Word : {str(e)}"
+            detail=f"Erreur lors de la génération du Word : {e!s}"
         )

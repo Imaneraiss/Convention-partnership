@@ -1,14 +1,20 @@
+import secrets  # ✅ AJOUTER
+from datetime import datetime, timedelta  # ✅ AJOUTER
+
 from fastapi import APIRouter, Depends, HTTPException, status
+from pydantic import BaseModel
 from sqlalchemy.orm import Session
+
+from app.auth import (
+    create_access_token,
+    get_current_user,
+    hash_password,
+    verify_password,
+)
 from app.database import get_db
 from app.models.user import User
-from app.schemas.user import LoginSchema, ChangePasswordSchema, UserResponse
-from app.auth import hash_password, verify_password, create_access_token, get_current_user
-from datetime import datetime, timedelta  # ✅ AJOUTER
-import secrets  # ✅ AJOUTER
+from app.schemas.user import ChangePasswordSchema, LoginSchema, UserResponse
 from app.services.email_service import EmailService  # ✅ AJOUTER
-from pydantic import BaseModel
-
 
 router = APIRouter(prefix="/api/auth", tags=["Authentification"])
 
