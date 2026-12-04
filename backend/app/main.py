@@ -27,7 +27,7 @@ logging.basicConfig(
 async def lifespan(app: FastAPI):
     """Cycle de vie de l'application : démarre le scheduler au lancement"""
     print("=" * 60)
-    print("🚀 DÉMARRAGE DE L'APPLICATION")
+    print(" DÉMARRAGE DE L'APPLICATION")
     print("=" * 60)
     start_scheduler()          # ⬅️ Démarrer le scheduler
     yield
@@ -106,3 +106,6 @@ def test_scheduler():
         "status": "✅ Jobs exécutés",
         "message": "Regarde les logs Docker pour les détails"
     }
+@app.get("/health")
+def health_check():
+    return {"status": "ok"}

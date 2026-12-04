@@ -43,10 +43,26 @@ jobs:
 
     - name: Lancer les tests avec pytest
       env:
-        # On connecte l'application à la base de données du service GitHub
         TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/conventions_test
         SECRET_KEY: "cle_secrete_pour_les_tests_github"
         GROQ_API_KEY: "gsk_fausse_cle_pour_les_tests"
       run: |
         cd backend
         pytest tests/ -v
+
+    - name: Lint with Ruff (Qualité du code)
+      run: |
+        pip install ruff
+        ruff check backend/
+
+    # ÉTAPE AJOUTÉE : On construit l'image pour que Trivy puisse la scanner
+    - name: Build Docker image for scanning
+      run: |
+        docker build -t convention-backend-test -f backend/Dockerfile.prod backend/
+
+    - name: Run Trivy vulnerability scanner (Sécurité)
+      uses: aquasecurity/trivy-action@master
+      with:
+        image-ref: 'convention-backend-test' # On scanne l'image qu'on vient de construire
+        format: 'table'
+        exit-code: '0' # '0' pour ne pas bloquer la CI si une faille est trouvée (on affiche juste le rapport)
